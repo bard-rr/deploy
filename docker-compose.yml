@@ -22,6 +22,8 @@ services:
     depends_on:
       rabbitmq:
         condition: service_healthy
+    environment:
+      - CLICKHOUSE_SKIP_USER_SETUP=1
     ports:
       - "8123:8123"
     #ping clickhouse as a health check
